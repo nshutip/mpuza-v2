@@ -1,0 +1,1362 @@
+.dashboard {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#welcomeBanner {
+  margin-top: 70px;
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 50%, #2e7d32 100%);
+  width: 100%;
+  height: 320px;
+  padding: 60px 50px;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  margin-bottom: 50px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(76, 175, 80, 0.3);
+}
+
+#welcomeBanner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+#welcomeBanner .text-white {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+#welcomeBanner h3 {
+  font-size: 2.5rem;
+  margin: 0;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+#welcomeBanner h4 {
+  font-size: 2rem;
+  margin: 0;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  line-height: 1.2;
+}
+
+#welcomeBanner .horizontalLine {
+  width: 100px;
+  height: 5px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.2));
+  margin: 20px auto;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+#welcomeBanner .horizontalLine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+#welcomeBanner .text-white {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 400;
+}
+
+/* .welcomeBanner {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.welcomeTitle {
+  font-size: 2.5rem;
+  margin: 0 0 10px 0;
+  font-weight: 600;
+}
+
+.welcomeSubtitle {
+  font-size: 1.1rem;
+  margin: 0;
+  opacity: 0.9;
+  line-height: 1.6;
+} */
+
+.quickAccessGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  /* margin-top: 40px; */
+  margin-bottom: 40px;
+}
+
+.dashboardCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.dashboardCard {
+  background: white;
+  border: 2px solid #e8f0fe;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.dashboardCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(76, 175, 80, 0.15);
+  border-color: #4caf50;
+}
+
+.cardHeader {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e8f0fe;
+}
+
+.cardTitle {
+  font-size: 1.4rem;
+  margin: 0;
+  color: #2c3e50;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cardContent {
+  min-height: 120px;
+}
+
+.appointmentCard,
+.historyCard {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.appointmentDate,
+.historyDate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+  padding: 15px;
+  background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+  border-radius: 12px;
+  border: 2px solid #4caf50;
+}
+
+.dateDay {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #4caf50;
+  line-height: 1;
+}
+
+.dateInfo {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+  margin-top: 5px;
+}
+
+.appointmentDetails,
+.historyDetails {
+  flex: 1;
+}
+
+.appointmentDetails p,
+.historyDetails p {
+  margin: 8px 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.appointmentDetails strong,
+.historyDetails strong {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.emptyStateText {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 10px 0;
+}
+
+.emptyStateSubtext {
+  font-size: 1rem;
+  color: #666;
+  margin: 0 0 20px 0;
+}
+
+.institutionsSection {
+  margin-top: 40px;
+}
+
+.institutionsSection h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 20px 0;
+  text-align: center;
+}
+
+.institutionsContainer {
+  background: white;
+  border: 2px solid #e8f0fe;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.institutionsContainer h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 20px 0;
+  text-align: center;
+}
+
+.institutionsContent {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+.institutionsList h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 15px 0;
+}
+
+.institutionsList ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.institutionItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e8f0fe;
+}
+
+.institutionItem:last-child {
+  border-bottom: none;
+}
+
+.institutionName {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.institutionDistance {
+  color: #4caf50;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.loadingState {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.loadingState p {
+  color: #666;
+  margin-top: 15px;
+}
+
+.loader {
+  border: 4px solid #e8f0fe;
+  border-top: 4px solid #4caf50;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.cardSubtitle {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+  text-align: center;
+}
+
+.diagnosisContent {
+  margin-top: 20px;
+}
+
+.diagnosisActions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.diagnoseButton {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%) !important;
+  color: white !important;
+  padding: 12px 30px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 1.1rem !important;
+  text-transform: none !important;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.diagnoseButton:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4) !important;
+}
+
+.diagnoseButton:disabled {
+  opacity: 0.6 !important;
+  transform: none !important;
+}
+
+.resetButton {
+  border: 2px solid #6c757d !important;
+  color: #6c757d !important;
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.resetButton:hover {
+  background: #6c757d !important;
+  color: white !important;
+  transform: translateY(-2px) !important;
+}
+
+.resultSection {
+  margin-top: 30px;
+}
+
+.errorState {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.errorText {
+  color: #dc3545;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+}
+
+.retryButton {
+  border: 2px solid #4caf50 !important;
+  color: #4caf50 !important;
+  padding: 10px 20px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.retryButton:hover {
+  background: #4caf50 !important;
+  color: white !important;
+  transform: translateY(-2px) !important;
+}
+
+.dashboardTile {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+  border: 2px solid #e8f0fe;
+  border-radius: 16px;
+  padding: 30px 20px;
+  text-decoration: none;
+  color: #2c3e50;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Unified color for all tiles */
+.dashboardTile {
+  background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+  border-color: #4caf50;
+}
+
+.dashboardTile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+/* Unified top border for all tiles */
+.dashboardTile::before {
+  background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%);
+}
+
+.dashboardTile:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(102, 126, 234, 0.15);
+  border-color: #667eea;
+  text-decoration: none;
+  color: #2c3e50;
+}
+
+/* Unified hover effects for all tiles */
+.dashboardTile:hover {
+  box-shadow: 0 12px 40px rgba(76, 175, 80, 0.2);
+  border-color: #4caf50;
+}
+
+.dashboardTile:hover::before {
+  transform: scaleX(1);
+}
+
+.tileIcon {
+  font-size: 3rem;
+  margin-bottom: 18px;
+  display: block;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.dashboardTile:hover .tileIcon {
+  transform: scale(1.1);
+}
+
+.tileTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.dashboardTile:hover .tileTitle {
+  color: #667eea;
+}
+
+/* Unified title hover effect for all tiles */
+.dashboardTile:hover .tileTitle {
+  color: #388e3c;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  margin: 0 0 20px 0;
+  color: #333;
+  font-weight: 600;
+}
+
+.appointmentInfo {
+  line-height: 1.8;
+}
+
+.appointmentInfo p {
+  margin: 8px 0;
+  font-size: 1rem;
+}
+
+.appointmentInfo {
+  margin-bottom: 24px;
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.appointmentInfo strong {
+  color: #555;
+  font-weight: 600;
+}
+
+.noAppointment {
+  text-align: center;
+  padding: 20px;
+}
+
+.noAppointment p {
+  margin-bottom: 20px;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.bookButton {
+  background: #4caf50 !important;
+  color: white !important;
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  transition: background-color 0.3s ease !important;
+}
+
+.bookButton:hover {
+  background: #45a049 !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 15px;
+  }
+  
+  .welcomeBanner {
+    padding: 30px 20px;
+    height: 250px;
+  }
+  
+  .welcomeTitle {
+    font-size: 2rem;
+  }
+  
+  .welcomeName {
+    font-size: 1.5rem;
+  }
+  
+  .welcomeMessage {
+    font-size: 1rem;
+  }
+  
+  .quickAccessGrid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+  
+  .dashboardCards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .dashboardTile {
+    padding: 25px 15px;
+  }
+  
+  .tileIcon {
+    font-size: 2.5rem;
+  }
+  
+  .dashboardCard {
+    padding: 20px;
+  }
+  
+  .appointmentCard,
+  .historyCard {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .appointmentDate,
+  .historyDate {
+    min-width: auto;
+    padding: 12px;
+  }
+  
+  .dateDay {
+    font-size: 1.5rem;
+  }
+  
+  .institutionsContent {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .institutionsContainer {
+    padding: 20px;
+  }
+} 
+
+/* Doctor Dashboard Specific Styles */
+.statsSection {
+  margin-bottom: 40px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.statCard {
+  background: white;
+  border: 2px solid #e8f0fe;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(76, 175, 80, 0.15);
+  border-color: #4caf50;
+}
+
+.statIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.statContent h4 {
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statNumber {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #2c3e50;
+  line-height: 1;
+}
+
+/* Enhanced Dashboard Tiles */
+.dashboardTile {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+  border: 2px solid #e8f0fe;
+  border-radius: 16px;
+  padding: 30px 25px;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.dashboardTile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.dashboardTile:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(76, 175, 80, 0.2);
+  border-color: #4caf50;
+}
+
+.dashboardTile:hover::before {
+  transform: scaleX(1);
+}
+
+.tileIcon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+
+.dashboardTile:hover .tileIcon {
+  transform: scale(1.1);
+}
+
+.tileTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.tileDescription {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+/* Enhanced Card Headers */
+.cardHeader {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e8f0fe;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cardTitle {
+  font-size: 1.4rem;
+  margin: 0;
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+/* Enhanced Appointment Cards */
+.appointmentCard {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px;
+  background: rgba(76, 175, 80, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(76, 175, 80, 0.1);
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.appointmentCard:hover {
+  background: rgba(76, 175, 80, 0.05);
+  border-color: rgba(76, 175, 80, 0.2);
+  transform: translateX(4px);
+}
+
+.appointmentCard:last-child {
+  margin-bottom: 0;
+}
+
+.appointmentDate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+  padding: 15px;
+  background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+  border-radius: 12px;
+  border: 2px solid #4caf50;
+  flex-shrink: 0;
+}
+
+.dateDay {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #4caf50;
+  line-height: 1;
+}
+
+.dateInfo {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+  margin-top: 5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.appointmentDetails {
+  flex: 1;
+}
+
+.appointmentDetails p {
+  margin: 8px 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.appointmentDetails strong {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* Enhanced Patient Cards */
+.historyCard {
+  padding: 20px;
+  background: rgba(33, 150, 243, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(33, 150, 243, 0.1);
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.historyCard:hover {
+  background: rgba(33, 150, 243, 0.05);
+  border-color: rgba(33, 150, 243, 0.2);
+  transform: translateX(4px);
+}
+
+.historyCard:last-child {
+  margin-bottom: 0;
+}
+
+.patientInfo {
+  display: flex;
+  align-items: center;
+}
+
+/* Enhanced Buttons */
+.viewAllButton {
+  width: 100%;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.viewAllButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+} 
+
+/* Institution Admin Dashboard Specific Styles */
+.institutionInfo {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.institutionName {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.institutionLocation {
+  font-size: 1.1rem;
+  color: #666;
+  margin: 0;
+}
+
+/* Enhanced Institution Stats Section */
+.statsSection {
+  margin-bottom: 40px;
+}
+
+.statsSection h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.statCard {
+  background: white;
+  border: 2px solid #e8f0fe;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(76, 175, 80, 0.15);
+  border-color: #4caf50;
+}
+
+.statIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.statContent h4 {
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statNumber {
+  margin: 0 0 5px 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #2c3e50;
+  line-height: 1;
+}
+
+.statLabel {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #999;
+  font-weight: 500;
+}
+
+/* Enhanced Institution Dashboard Tiles */
+.dashboardTile {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+  border: 2px solid #e8f0fe;
+  border-radius: 16px;
+  padding: 30px 25px;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.dashboardTile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.dashboardTile:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(76, 175, 80, 0.2);
+  border-color: #4caf50;
+}
+
+.dashboardTile:hover::before {
+  transform: scaleX(1);
+}
+
+.tileIcon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+
+.dashboardTile:hover .tileIcon {
+  transform: scale(1.1);
+}
+
+.tileTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.tileDescription {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+/* Enhanced Institution Card Headers */
+.cardHeader {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e8f0fe;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cardTitle {
+  font-size: 1.4rem;
+  margin: 0;
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+/* Enhanced Institution Staff and Appointment Lists */
+.staffList, .appointmentList {
+  margin-bottom: 20px;
+}
+
+.staffItem, .appointmentItem {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: rgba(76, 175, 80, 0.02);
+  border: 1px solid rgba(76, 175, 80, 0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.staffItem:hover, .appointmentItem:hover {
+  background: rgba(76, 175, 80, 0.05);
+  border-color: rgba(76, 175, 80, 0.2);
+  transform: translateX(4px);
+}
+
+.staffAvatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.staffDetails, .appointmentDetails {
+  flex: 1;
+}
+
+.staffName, .appointmentDetails p {
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.staffDate, .appointmentDetails p:last-child {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.appointmentTime {
+  background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+  border: 2px solid #4caf50;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  margin-right: 15px;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.appointmentTime .date {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4caf50;
+  line-height: 1;
+}
+
+.appointmentTime .time {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 5px;
+}
+
+/* Enhanced Institution Quick Actions */
+.quickActionsSection {
+  margin-top: 40px;
+}
+
+.quickActionsSection h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.actionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.actionButton {
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-transform: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  height: auto;
+  min-height: 60px;
+}
+
+.actionButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+}
+
+/* Enhanced Institution Empty States */
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+.emptyStateText {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #999;
+}
+
+.emptyStateSubtext {
+  font-size: 0.9rem;
+  color: #bbb;
+  margin: 0;
+}
+
+/* Enhanced Institution View All Buttons */
+.viewAllButton {
+  width: 100%;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.viewAllButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+} 
+
+/* Institution Manager Dashboard Specific Styles */
+.patientFlowSection {
+  margin-top: 40px;
+}
+
+.patientFlowSection h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.flowGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.flowCard {
+  background: white;
+  border: 2px solid #e8f0fe;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.flowCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(76, 175, 80, 0.15);
+  border-color: #4caf50;
+}
+
+.flowIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flowContent h4 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.flowNumber {
+  margin: 0 0 5px 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #2c3e50;
+  line-height: 1;
+}
+
+.flowLabel {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #999;
+  font-weight: 500;
+}
+
+/* Enhanced Institution Manager Schedule and Resource Lists */
+.scheduleList, .resourceList {
+  margin-bottom: 20px;
+}
+
+.scheduleItem, .resourceItem {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: rgba(76, 175, 80, 0.02);
+  border: 1px solid rgba(76, 175, 80, 0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.scheduleItem:hover, .resourceItem:hover {
+  background: rgba(76, 175, 80, 0.05);
+  border-color: rgba(76, 175, 80, 0.2);
+  transform: translateX(4px);
+}
+
+.scheduleTime, .resourceIcon {
+  background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+  border: 2px solid #4caf50;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  margin-right: 15px;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.scheduleTime .time {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #4caf50;
+  line-height: 1;
+}
+
+.scheduleDetails, .resourceDetails {
+  flex: 1;
+}
+
+.scheduleDetails p, .resourceDetails p {
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.resourceName {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.resourceStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.statusDot.available {
+  background-color: #4caf50;
+}
+
+.statusDot.occupied {
+  background-color: #ff9800;
+}
+
+.statusDot.maintenance {
+  background-color: #f44336;
+}
+
+.statusDot.reserved {
+  background-color: #2196f3;
+} 

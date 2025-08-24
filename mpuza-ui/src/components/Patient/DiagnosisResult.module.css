@@ -1,0 +1,273 @@
+.diagnosisResult {
+  background: white;
+  border: 2px solid #e8f0fe;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.resultHeader {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e8f0fe;
+}
+
+.resultTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 10px 0;
+}
+
+.resultSubtitle {
+  color: #666;
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.resultSection {
+  margin-bottom: 30px;
+}
+
+.sectionTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 15px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e8f0fe;
+}
+
+/* Conditions List */
+.conditionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.conditionCard {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.conditionCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-color: #4caf50;
+}
+
+.conditionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.conditionName {
+  font-weight: 700;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+.confidenceScore {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.conditionDescription {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Doctors List */
+.doctorsList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.doctorCard {
+  background: white;
+  border: 2px solid #e8f0fe;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.doctorCard:hover {
+  border-color: #4caf50;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.15);
+}
+
+.doctorName {
+  font-weight: 700;
+  color: #2c3e50;
+  font-size: 1.1rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.institutionsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.institutionsLabel {
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.institutionName {
+  background: #e8f5e8;
+  color: #4caf50;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Institutions Grid */
+.institutionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.institutionCard {
+  background: white;
+  border: 2px solid #e8f0fe;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.institutionCard:hover {
+  border-color: #4caf50;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.15);
+}
+
+.institutionCard .institutionName {
+  background: none;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0;
+}
+
+/* Service Information */
+.serviceInfo {
+  margin-bottom: 30px;
+}
+
+.serviceCard {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border: 2px solid #2196f3;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.serviceTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1976d2;
+  margin: 0 0 15px 0;
+}
+
+.serviceDetails {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.serviceName {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.serviceCost {
+  background: #1976d2;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Disclaimer */
+.disclaimer {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  border: 2px solid #ff9800;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.disclaimerIcon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.disclaimerContent {
+  flex: 1;
+}
+
+.disclaimerTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e65100;
+  margin: 0 0 10px 0;
+}
+
+.disclaimerText {
+  color: #bf360c;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .diagnosisResult {
+    padding: 20px;
+  }
+  
+  .conditionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .institutionsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .serviceDetails {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .disclaimer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
